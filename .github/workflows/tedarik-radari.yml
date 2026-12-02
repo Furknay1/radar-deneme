@@ -1,0 +1,27 @@
+name: Tedarik Radarı
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: radar
+        uses: ./.github/actions/tedarik-radari
+        with:
+          lang: tr
+          sbom: 'true'
+      - if: always() && steps.radar.outputs.sbom-file
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: ${{ steps.radar.outputs.sbom-file }}

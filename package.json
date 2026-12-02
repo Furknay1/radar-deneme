@@ -1,0 +1,14 @@
+{
+  "name": "riskli-proje",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deliberately risky example for Tedarik Radarı. Only the lock file is used; never run npm install here. ai-json-schema-autofixer is a made-up name (not on npm); axois is a removed typosquat of axios, hand-added to the lock file.",
+  "dependencies": {
+    "ai-json-schema-autofixer": "1.2.0",
+    "axios": "0.21.0",
+    "axois": "1.0.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.0",
+    "node-fetch": "2.6.0"
+  }
+}
