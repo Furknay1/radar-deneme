@@ -8938,7 +8938,7 @@ function renderText(report, options) {
   return lines.join("\n") + "\n";
 }
 function md(text) {
-  return text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/@/g, "&#64;").replace(/\r?\n/g, " ");
+  return text.replace(/&/g, "&amp;").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/#/g, "&#35;").replace(/@/g, "&#64;").replace(/:\/\//g, ":&#47;&#47;").replace(/\r?\n/g, " ");
 }
 function mdCode(text) {
   return "`" + text.replace(/`/g, "'").replace(/\|/g, "\\|") + "`";
