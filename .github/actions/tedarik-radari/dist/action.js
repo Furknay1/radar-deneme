@@ -8937,8 +8937,11 @@ function renderText(report, options) {
   }
   return lines.join("\n") + "\n";
 }
+var LINKABLE = /(https?:\/\/[^\s`|]+|\b(?:www\.)?github\.com\/[^\s`|]+|(?:[\w.-]+\/[\w.-]+)?#\d+\b)/;
 function md(text) {
-  return text.replace(/&/g, "&amp;").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/#/g, "&#35;").replace(/@/g, "&#64;").replace(/:\/\//g, ":&#47;&#47;").replace(/\r?\n/g, " ");
+  return text.replace(/\r?\n/g, " ").split(LINKABLE).map(
+    (part, i) => i % 2 ? mdCode(part) : part.replace(/&/g, "&amp;").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/@/g, "&#64;")
+  ).join("");
 }
 function mdCode(text) {
   return "`" + text.replace(/`/g, "'").replace(/\|/g, "\\|") + "`";
