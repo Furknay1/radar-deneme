@@ -1,43 +1,43 @@
 name: Tedarik Radarı
-description: Watches an npm project's dependency tree for known vulnerabilities and suspicious packages, and keeps one issue up to date.
+description: "Watches an npm project's dependency tree for known vulnerabilities and suspicious packages, and keeps one issue up to date."
 branding:
   icon: shield
   color: red
 
 inputs:
   path:
-    description: Folder of the npm project (package.json / package-lock.json), relative to the repository.
+    description: "Folder of the npm project (package.json / package-lock.json), relative to the repository."
     default: .
   token:
-    description: Token for the issue; needs "issues: write".
+    description: "Token for the issue; needs 'issues: write'."
     default: ${{ github.token }}
   issue:
-    description: Open, update, close and reopen one issue labelled "tedarik-radari" (true or false).
+    description: "Open, update, close and reopen one issue labelled 'tedarik-radari' (true or false)."
     default: 'true'
   lang:
-    description: Report language, en or tr.
+    description: "Report language, en or tr."
     default: en
   fail-on:
-    description: Fail the step on findings at this level or worse (high, medium, low, none). Malware always fails. Empty uses failOn from .tedarik-radari.yml.
+    description: "Fail the step on findings at this level or worse (high, medium, low, none). Malware always fails. Empty uses failOn from .tedarik-radari.yml."
     default: ''
   sbom:
-    description: Also write a CycloneDX 1.6 SBOM (true or false).
+    description: "Also write a CycloneDX 1.6 SBOM (true or false)."
     default: 'false'
   sbom-file:
-    description: Where to write the SBOM, relative to the repository.
+    description: "Where to write the SBOM, relative to the repository."
     default: tedarik-radari.cdx.json
 
 outputs:
   score:
-    description: Health score, 0–100.
+    description: "Health score, 0–100."
   level:
-    description: good, fair or poor.
+    description: "good, fair or poor."
   issue:
-    description: Number of the issue, if there is one.
+    description: "Number of the issue, if there is one."
   new-findings:
-    description: Findings that were not in the issue before this run.
+    description: "Findings that were not in the issue before this run."
   sbom-file:
-    description: The SBOM path, when one was written.
+    description: "The SBOM path, when one was written."
 
 runs:
   using: node24
